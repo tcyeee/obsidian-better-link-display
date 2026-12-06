@@ -25,10 +25,9 @@ export type VerifyResult =
 /** Response code the service returns for a revoked or invalid token. */
 const CODE_INVALID_TOKEN = 125;
 
-export const API_BASE = "https://bookmarkify.cc/api";
-
 /** Where a user signs in to generate the token `API_BASE` expects. */
-export const SITE_URL = "https://bookmarkify.cc";
+export const SITE_URL = "https://bookmarkify.viii.me";
+export const API_BASE = `${SITE_URL}/api`;
 
 /** A stable, cheap page to ask about when all we want to know is "does the token work?". */
 const PROBE_URL = "https://example.com";
