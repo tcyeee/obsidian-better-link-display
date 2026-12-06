@@ -17,11 +17,11 @@ extension never needs the user's login session/cookie.
 
 | Environment | Base URL |
 |---|---|
-| Production | `https://bookmarkify.cc/api` |
+| Production | `https://bookmarkify.viii.me/api` |
 | Local dev | `http://localhost:8001` |
 
 All paths below are relative to the base URL — e.g. in production, `GET /extension/site-info`
-is requested as `GET https://bookmakify.cc/api/extension/site-info`.
+is requested as `GET https://bookmarkify.viii.me/api/extension/site-info`.
 
 ## Authentication
 
@@ -83,7 +83,7 @@ Intended for an extension's own "test connection" / setup-time self-check.
 **Errors**: `E125` if the token is missing, malformed, or revoked.
 
 ```bash
-curl -s https://bookmakify.cc/api/extension/ping \
+curl -s https://bookmarkify.viii.me/api/extension/ping \
   -H "X-Extension-Token: bmk_ext_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
@@ -133,7 +133,7 @@ domain or a permanently valid link; always use the URL as returned, fresh per ca
 - `E307` — Bookmarkify's own scraping service is temporarily unavailable; retry later.
 
 ```bash
-curl -s "https://bookmakify.cc/api/extension/site-info?url=https%3A%2F%2Fgithub.com" \
+curl -s "https://bookmarkify.viii.me/api/extension/site-info?url=https%3A%2F%2Fgithub.com" \
   -H "X-Extension-Token: bmk_ext_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 

@@ -40,9 +40,9 @@ Requires Obsidian 1.13+, desktop and mobile.
 
 ## Setup
 
-Titles come from a small online service, [Bookmarkify](https://bookmarkify.cc), so you need a free token once:
+Titles come from a small online service, [Bookmarkify](https://bookmarkify.viii.me), so you need a free token once:
 
-1. Sign in at [bookmarkify.cc](https://bookmarkify.cc) and create a token.
+1. Sign in at [bookmarkify.viii.me](https://bookmarkify.viii.me) and create a token.
 2. Paste it into **Settings → Better Link Display → Access token**.
 3. Click **Test**.
 
