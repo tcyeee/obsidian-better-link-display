@@ -4,7 +4,15 @@
 
 ![效果示意：粘贴的 https://obsidian.md/clipper 经「格式化」后显示为 Obsidian 图标和标题 Obsidian Web Clipper，点击仍打开同一网址。](./public/format-zh.png)
 
-[English](./README.md) · [在 Obsidian 社区安装](https://community.obsidian.md/plugins/better-link-display) · [看链接格式化动图](./public/2.gif)
+**创建书签宫格**
+
+![右键插入书签视图，逐个添加网站并调整宫格样式](./public/1.gif)
+
+**格式化已有链接**
+
+![悬停在正文和表格中的链接上，选择「格式化」显示网站图标和标题](./public/2.gif)
+
+[English](./README.md) · [在 Obsidian 社区安装](https://community.obsidian.md/plugins/better-link-display)
 
 ## 第一次使用
 
@@ -29,7 +37,7 @@
 
 在实时预览模式下，右键点击空行，选择**插入书签视图**。点 **+**，输入域名或网址，再点**添加**。拖动书签就能调整顺序，还可以在宫格设置中调整图标大小、间距和颜色。
 
-[看宫格操作动图](./public/1.gif) · [查看宫格、段落和表格里的书签效果](./public/0.png)
+[查看宫格、段落和表格里的书签效果](./public/0.png)
 
 ## 哪些数据会发出去？
 

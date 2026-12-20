@@ -6,7 +6,15 @@ Turn URLs in your Obsidian reading list into page titles with site icons. Find t
 
 ![Illustration of the same link before and after Format. The pasted URL https://obsidian.md/clipper becomes the Obsidian icon and the title Obsidian Web Clipper, still pointing to the original URL.](./public/format-en.png)
 
-[Install from Obsidian Community](https://community.obsidian.md/plugins/better-link-display) · [Watch link formatting](./public/2.gif)
+**Create a bookmark grid**
+
+![Insert a bookmark view, add sites and adjust the grid layout](./public/1.gif)
+
+**Format existing links**
+
+![Hover over links in a paragraph and a table and choose Format to show their icons and titles](./public/2.gif)
+
+[Install from Obsidian Community](https://community.obsidian.md/plugins/better-link-display)
 
 ## Set up once
 
@@ -31,7 +39,7 @@ Move to another line to see the site icon and **Obsidian Web Clipper**. The titl
 
 In Live Preview, right-click a blank line and choose **Insert bookmark view**. Click **+**, enter a domain or URL, then click **Add**. Drag bookmarks to reorder them. Use the grid settings to adjust icon size, spacing and colors.
 
-[Watch the grid demo](./public/1.gif) · [See bookmarks in a grid, a paragraph and a table](./public/0.png)
+[See bookmarks in a grid, a paragraph and a table](./public/0.png)
 
 ## What leaves your vault?
 
