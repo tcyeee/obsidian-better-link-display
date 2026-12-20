@@ -1,78 +1,66 @@
 # Better Link Display
 
-Turn a plain web link in your note into a bookmark with the site's real title and icon.
+Turn URLs in your Obsidian reading list into page titles with site icons. Find the right article without reopening every tab.
 
-把笔记里的网址一键变成带网站标题和图标的书签。
+把待读清单里的网址换成网页标题和网站图标，一眼找到想读的文章。[简体中文](./README.zh-CN.md)
 
-![](./public/0.png)
+![Illustration of the same link before and after Format. The pasted URL https://obsidian.md/clipper becomes the Obsidian icon and the title Obsidian Web Clipper, still pointing to the original URL.](./public/format-en.png)
 
-It's still an ordinary Markdown link — the icon is inlined as text, so the bookmark keeps working with the plugin disabled, in another vault, or in any other Markdown app.
+**Create a bookmark grid**
 
-它依然是普通的 Markdown 链接——图标以文本形式内嵌，所以即使停用插件、换个库或换个 Markdown 应用，书签照样正常显示。
+![Insert a bookmark view, add sites and adjust the grid layout](./public/1.gif)
 
+**Format existing links**
 
+![Hover over links in a paragraph and a table and choose Format to show their icons and titles](./public/2.gif)
 
-## How to use
+[Install from Obsidian Community](https://community.obsidian.md/plugins/better-link-display)
 
-**Option 1: Create a bookmark grid.** Right-click in a note and choose “Create bookmark view”, then add website links to display them in a grid.
+## Set up once
 
-方式一: 你可以通过在笔记中点击鼠标右键创建“书签视图”, 然后在其中添加网站链接, 网站链接将会呈现网格排布样式.
+You'll need **Obsidian 1.13.0 or later** on desktop or mobile and a **free Bookmarkify token** for online title and icon lookups.
 
-<img src="./public/1.gif" style="zoom:67%;" />
+1. In **Settings → Community plugins → Browse**, search for **Better Link Display**. Select **Install**, then **Enable**.
+2. Sign in to [Bookmarkify](https://bookmarkify.viii.me). In your account settings, open **AccessToken** and choose **Generate Token**. Copy it now. The full token appears only once.
+3. In Obsidian, paste it into **Settings → Better Link Display → Access token**. Click **Test** and look for **Success**.
 
+## Try one public link
 
+Bookmarkify receives the full URL. Avoid private or signed links.
 
-**Option 2: Format an existing link.** Hover over a website link and click “Format” to turn it into a bookmark with the site’s icon and title.
+Paste `https://obsidian.md/clipper` into a note in Live Preview. Hover over the URL and choose **Format**. On mobile or with a keyboard, put the cursor in the URL and run **Format link under cursor** from the command palette.
 
-方式2: 鼠标悬浮在已有的网站链接上, 点击“格式化”, 即可将书签变为“图标+网站标题”样式.
+Move to another line to see the site icon and **Obsidian Web Clipper**. The title opens the original page. A missing icon falls back to the site's initial.
 
+- **Custom name** lets you write your own label without a lookup. **Reformat** fetches the page title again and replaces the current label.
+- **Reset** removes the icon and keeps `[Title](url)`. Use Undo right after formatting to get your original text back.
 
+## Keep favorite sites together
 
-<img src="./public/2.gif" style="zoom: 67%;" />
+In Live Preview, right-click a blank line and choose **Insert bookmark view**. Click **+**, enter a domain or URL, then click **Add**. Drag bookmarks to reorder them. Use the grid settings to adjust icon size, spacing and colors.
 
+[See bookmarks in a grid, a paragraph and a table](./public/0.png)
 
+## What leaves your vault?
 
-## Install
+Pasting a link in ordinary text leaves it alone. **Format**, **Reformat** and the cursor command trigger lookups. A grid **automatically looks up missing names or icons** when displayed. **Update bookmark** also triggers a lookup.
 
-**Community plugins** → **Browse** → search *Better Link Display* → Install → Enable.
+Each lookup sends the **full URL**, including query parameters, and your read-only token to Bookmarkify. The rest of the note stays out of the request. Bookmarkify fetches the page and [logs successful lookups against your account](./API.md). The plugin may download an icon separately over HTTPS. **Test** uses `https://example.com`.
 
-Requires Obsidian 1.13+, desktop and mobile.
+The token can't read or change your Bookmarkify bookmarks. Keep the plugin's `data.json` private because it contains the token.
 
-## Setup
+## What if I disable the plugin?
 
-Titles come from a small online service, [Bookmarkify](https://bookmarkify.viii.me), so you need a free token once:
+**Inline bookmarks** remain ordinary Markdown links. The title stays readable and clickable. The embedded PNG makes lines long in Source mode. Other Markdown readers may resize or hide the icon.
 
-1. Sign in at [bookmarkify.viii.me](https://bookmarkify.viii.me) and create a token.
-2. Paste it into **Settings → Better Link Display → Access token**.
-3. Click **Test**.
+**Grids** appear as `link-grid` code blocks. You can still read the URLs.
 
-The token is read-only — it can only look up a page's title and icon.
+Grid names and icons are cached in your vault. Keep the default **Cache location** or use a dedicated folder because **Clear cache** deletes that entire folder.
 
+## Tips
 
+- **No Format menu?** Edit the note outside code, frontmatter and image embeds. For a URL containing square or curly brackets, use `<https://example.com/a[1]>` or a Markdown link. If a lookup fails, your original link stays in place.
+- **Appearance** lets you preview **Background** and **Border**. Both are off by default and only affect display.
+- **Language** follows Obsidian initially. After switching between English and Chinese, restart Obsidian to update the command name.
 
-## Settings
-
-| Setting | |
-| --- | --- |
-| **Language** | English / 中文, following Obsidian by default. |
-| **Preview** | Live sample of the two options below. |
-| **Background** | Soft grey card behind formatted links. Off by default. |
-| **Border** | Light outline around formatted links. Off by default. |
-| **Access token** | Your lookup key, with a **Test** button. |
-| **Cache location** | Vault-relative folder where bookmark-grid icons and titles are cached. |
-| **Cache** | Icons and titles already looked up for bookmark grids, with a **Clear cache** button. |
-
-Background and Border are purely visual and change nothing in your notes.
-
-## Notes
-
-- No menu appears in Reading view, inside code blocks or frontmatter, or on image embeds.
-- A bare URL containing brackets — `https://en.wikipedia.org/wiki/Foo_(bar)` — is skipped, since Markdown can't tell where it ends. Wrap it in `<…>` or write it as `[text](url)`.
-- Because the icon is inlined, formatted lines look long in Source mode (~1,300–4,800 characters per icon). Live Preview and Reading view show only the icon and title.
-- Nothing is sent anywhere until you click **Format**: one lookup request, one icon download (`https` images only).
-- The **Format link under cursor** command name only changes language after a restart.
-
-
-## License
-
-MIT
+[MIT License](./LICENSE) · Copyright © 2026 tcyeee
