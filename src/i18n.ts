@@ -37,6 +37,7 @@ const en = {
 	// `{site}` is left as-is by `t()` and replaced with a link by the settings
 	// tab, so the address is clickable rather than something to retype.
 	"token.steps.login": "Log in to {site}.",
+	"token.steps.fallback": " If unavailable, sign in at ",
 	"token.steps.generate": "Open Settings → AccessToken and click Generate Token, then paste it here.",
 	"token.placeholder": "Paste your access token",
 	"token.test": "Test",
@@ -48,8 +49,8 @@ const en = {
 	"test.ok": "Better Link Display: the access token works.",
 	"test.auth": "Better Link Display: the access token is invalid or has been revoked.",
 	"test.unreachable":
-		"Better Link Display: no response from {base}. Check your network connection.",
-	"test.server": "Better Link Display: {base} answered with an error. Try again later.",
+		"Better Link Display: no response from Bookmarkify. Check your network connection.",
+	"test.server": "Better Link Display: Bookmarkify answered with an error. Try again later.",
 	"test.timeout": "Better Link Display: no answer within {seconds} seconds. Try again.",
 
 	"command.formatLink": "Format link under cursor",
@@ -69,8 +70,8 @@ const en = {
 	"failure.auth":
 		"Better Link Display: the access token is invalid or has been revoked. Generate a new one and paste it into settings.",
 	"failure.unreachable":
-		"Better Link Display: no response from {base}. Check your network connection.",
-	"failure.server": "Better Link Display: {base} answered with an error. Try again later.",
+		"Better Link Display: no response from Bookmarkify. Check your network connection.",
+	"failure.server": "Better Link Display: Bookmarkify answered with an error. Try again later.",
 	"failure.unresolved":
 		"Better Link Display: the service could not read this page's title. The site may be blocking it.",
 	"failure.timeout":
@@ -139,6 +140,7 @@ const zh: Record<TranslationKey, string> = {
 	"token.desc": "用于查询页面标题和图标的只读令牌。它无法读取或修改你的书签与账号数据。",
 	"token.steps.heading": "获取方式：",
 	"token.steps.login": "登录 {site}。",
+	"token.steps.fallback": "若无法访问，请使用临时入口 ",
 	"token.steps.generate": "在「Setting → AccessToken」中点击生成 Token，然后粘贴到这里。",
 	"token.placeholder": "粘贴你的访问令牌",
 	"token.test": "测试",
@@ -149,8 +151,8 @@ const zh: Record<TranslationKey, string> = {
 	"test.empty": "Better Link Display：请先填写访问令牌再测试。",
 	"test.ok": "Better Link Display：访问令牌可用。",
 	"test.auth": "Better Link Display：访问令牌无效或已被吊销。",
-	"test.unreachable": "Better Link Display：{base} 无响应，请检查网络连接。",
-	"test.server": "Better Link Display：{base} 返回了错误，请稍后重试。",
+	"test.unreachable": "Better Link Display：Bookmarkify 无响应，请检查网络连接。",
+	"test.server": "Better Link Display：Bookmarkify 返回了错误，请稍后重试。",
 	"test.timeout": "Better Link Display：{seconds} 秒内没有响应，请重试。",
 
 	"command.formatLink": "格式化光标处的链接",
@@ -167,8 +169,8 @@ const zh: Record<TranslationKey, string> = {
 
 	"failure.unconfigured": "Better Link Display：请先在「设置 → Better Link Display」中填写访问令牌。",
 	"failure.auth": "Better Link Display：访问令牌无效或已被吊销，请重新生成并填入设置。",
-	"failure.unreachable": "Better Link Display：{base} 无响应，请检查网络连接。",
-	"failure.server": "Better Link Display：{base} 返回了错误，请稍后重试。",
+	"failure.unreachable": "Better Link Display：Bookmarkify 无响应，请检查网络连接。",
+	"failure.server": "Better Link Display：Bookmarkify 返回了错误，请稍后重试。",
 	"failure.unresolved": "Better Link Display：服务无法读取该页面的标题，可能被站点拦截了。",
 	"failure.timeout": "Better Link Display：{seconds} 秒内没有响应，链接未做修改。",
 

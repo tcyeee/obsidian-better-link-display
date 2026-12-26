@@ -40,8 +40,8 @@ An Obsidian plugin that rewrites an external link in a note into a Markdown book
 
 1. `verbatim.inVerbatimBlock()` rejects fenced code blocks and frontmatter (cached per immutable `Text` doc version).
 2. `urlScan.findExternalLinkAt()` — pure string work on a single line — returns the source range to replace for a Markdown link, autolink, or bare URL. It deliberately refuses truncated bare URLs (a bracket right after the match) and `![alt](url)` embeds.
-3. `SiteLookup` (`src/lookup.ts`) serialises every request through one promise chain with ≥350 ms spacing and a 10 s timeout, shared with the settings **Test** button so the two can't race past the service's rate limit.
-4. `api.fetchSiteInfo()` calls `GET {API_BASE}/extension/site-info` with an `X-Extension-Token` header and maps outcomes onto the distinct failure reasons (`auth` / `unresolved` / `unreachable` / `server`), which stay separate all the way to the user-facing notice because each implies a different fix. `src/api.ts` is the only description of the service contract.
+3. `SiteLookup` (`src/lookup.ts`) serialises every request through one promise chain with a 10 s timeout, shared with the settings **Test** button so the two can't race past the service's rate limit.
+4. `api.fetchSiteInfo()` uses `BookmarkifyClient` (`src/bookmarkify.ts`) for `GET /api/extension/site-info` with an `X-Extension-Token` header. The client spaces attempts ≥350 ms apart across both hosts and shares the lookup deadline. The editor, grid and token test share the same temporary fallback preference.
 5. `favicon.toInlineIcon()` downloads the short-lived signed CDN URL and re-encodes it through a canvas to a fixed 48×48 PNG (rendered at 16px by CSS). A missing icon degrades to a bookmark without one, never a failed lookup.
 6. The rewrite is dispatched as a CodeMirror transaction.
 

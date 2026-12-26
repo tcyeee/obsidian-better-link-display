@@ -2,7 +2,7 @@ import { App, ButtonComponent, Notice, PluginSettingTab, Setting, setIcon } from
 import type { SettingDefinitionGroup, SettingDefinitionItem, SettingGroupItem } from "obsidian";
 import type BetterLinkDisplayPlugin from "../main";
 import { detectLanguage, Language, LANGUAGES, setLanguage, t } from "./i18n";
-import { API_BASE, SITE_URL } from "./api";
+import { FALLBACK_SITE_URL, SITE_URL } from "./bookmarkify";
 import { LOOKUP_TIMEOUT_MS, SiteLookup, VerifyOutcome } from "./lookup";
 import { PREVIEW_ICON } from "./previewIcon";
 import { logError } from "./log";
@@ -22,9 +22,7 @@ export interface BetterLinkDisplaySettings {
  * Inside the plugin's own folder, which Obsidian's file explorer hides by
  * default — there is nothing here the user is meant to browse to directly.
  * Built from `Vault#configDir` rather than a hardcoded `.obsidian`, since
- * that folder name is user-configurable; the plugin id is still hardcoded,
- * the same way every other constant in this plugin (`API_BASE`, `SITE_URL`)
- * is written.
+ * that folder name is user-configurable.
  */
 export function defaultAppGridCacheDir(configDir: string): string {
 	return `${configDir}/plugins/better-link-display/favicon-cache`;
@@ -329,6 +327,8 @@ export class BetterLinkDisplaySettingTab extends PluginSettingTab {
 			const login = steps.createEl("li", { text: before });
 			login.createEl("a", { href: SITE_URL, text: SITE_URL });
 			login.appendText(after ?? "");
+			login.appendText(t("token.steps.fallback"));
+			login.createEl("a", { href: FALLBACK_SITE_URL, text: FALLBACK_SITE_URL });
 			steps.createEl("li", { text: t("token.steps.generate") });
 		});
 	}
@@ -448,13 +448,13 @@ function verifyMessage(outcome: VerifyOutcome): string {
 		case "auth":
 			return t("test.auth");
 		case "unreachable":
-			return t("test.unreachable", { base: API_BASE });
+			return t("test.unreachable");
 		case "timeout":
 			return t("test.timeout", { seconds: LOOKUP_TIMEOUT_MS / 1000 });
 		// An empty token never reaches here, so anything left is the service
 		// itself misbehaving.
 		case "unconfigured":
 		case "server":
-			return t("test.server", { base: API_BASE });
+			return t("test.server");
 	}
 }
