@@ -25,14 +25,14 @@ type RequestOutcome =
 /** Obsidian's requestUrl has no abort signal. Stop waiting without letting
  * a late reply change which host the next lookup prefers. */
 async function until<T>(reply: Promise<T>, deadline: number): Promise<T | undefined> {
-	let timer: ReturnType<typeof setTimeout> | undefined;
+	let timer: number | undefined;
 	const timeout = new Promise<undefined>((resolve) => {
-		timer = setTimeout(() => resolve(undefined), Math.max(0, deadline - Date.now()));
+		timer = window.setTimeout(() => resolve(undefined), Math.max(0, deadline - Date.now()));
 	});
 	try {
 		return await Promise.race([reply, timeout]);
 	} finally {
-		clearTimeout(timer);
+		window.clearTimeout(timer);
 	}
 }
 
@@ -88,7 +88,7 @@ export class BookmarkifyClient {
 		const earliest = this.lastRequestAt + MIN_REQUEST_INTERVAL_MS;
 		if (earliest >= deadline) return false;
 		const wait = earliest - Date.now();
-		if (wait > 0) await new Promise<void>((resolve) => setTimeout(resolve, wait));
+		if (wait > 0) await new Promise<void>((resolve) => window.setTimeout(resolve, wait));
 		return Date.now() < deadline;
 	}
 

@@ -3,6 +3,9 @@ import { test } from "node:test";
 import { setImmediate } from "node:timers/promises";
 import { BookmarkifyClient, FALLBACK_SITE_URL, SITE_URL } from "./bookmarkify";
 
+// Use the test process's global object so window timers follow Node's mock clock.
+Object.assign(globalThis, { window: globalThis });
+
 const page = "https://example.com/a?x=1&y=2";
 const success = { status: 200, json: { ok: true, code: 0, data: { title: "Example" } } };
 
@@ -117,7 +120,7 @@ test("a slow primary can finish within the lookup deadline after the temporary s
 	t.mock.timers.enable({ apis: ["Date", "setTimeout"] });
 	const client = new BookmarkifyClient(async ({ url }) => {
 		if (new URL(url).origin === FALLBACK_SITE_URL) throw new Error("retired");
-		await new Promise<void>((resolve) => setTimeout(resolve, 5000));
+		await new Promise<void>((resolve) => window.setTimeout(resolve, 5000));
 		return success;
 	});
 	const result = lookup(client);
