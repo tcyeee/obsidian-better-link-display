@@ -1,13 +1,6 @@
-import { API_BASE, fetchSiteAppInfo, fetchSiteInfo, SiteAppInfo, SiteInfo, verifyToken } from "./api";
+import { fetchSiteAppInfo, fetchSiteInfo, SiteAppInfo, SiteInfo, verifyToken } from "./api";
 import { logWarn } from "./log";
 import { t } from "./i18n";
-
-/**
- * The service documents a ~300ms rate limit per token. Requests are issued one
- * at a time with at least this much spacing, so several links formatted in
- * quick succession can't burst past the limit.
- */
-const MIN_REQUEST_INTERVAL_MS = 350;
 
 /** How long a link stays in its loading state before the attempt is abandoned. */
 export const LOOKUP_TIMEOUT_MS = 10_000;
@@ -44,9 +37,9 @@ export function lookupFailureMessage(reason: LookupFailure): string {
 		case "auth":
 			return t("failure.auth");
 		case "unreachable":
-			return t("failure.unreachable", { base: API_BASE });
+			return t("failure.unreachable");
 		case "server":
-			return t("failure.server", { base: API_BASE });
+			return t("failure.server");
 		case "unresolved":
 			return t("failure.unresolved");
 		case "timeout":
@@ -58,14 +51,9 @@ export type VerifyOutcome =
 	| { ok: true }
 	| { ok: false; reason: Exclude<LookupFailure, "unresolved"> };
 
-function delay(ms: number): Promise<void> {
-	return new Promise((resolve) => window.setTimeout(resolve, ms));
-}
-
 export class SiteLookup {
 	/** Serial tail: every request chains onto this so only one is in flight. */
 	private queue: Promise<unknown> = Promise.resolve();
-	private lastRequestAt = 0;
 
 	constructor(private readonly getConfig: () => LookupConfig) {}
 
@@ -81,7 +69,7 @@ export class SiteLookup {
 			return { ok: false, reason: "unconfigured" };
 		}
 
-		const outcome = await this.withTimeout<LookupOutcome>(() => this.request(url), {
+		const outcome = await this.withTimeout<LookupOutcome>((deadline) => this.request(url, deadline), {
 			ok: false,
 			reason: "timeout",
 		});
@@ -105,8 +93,8 @@ export class SiteLookup {
 		}
 
 		const outcome = await this.withTimeout<AppInfoOutcome>(
-			async (): Promise<AppInfoOutcome> => {
-				const result = await fetchSiteAppInfo(url, accessToken);
+			async (deadline): Promise<AppInfoOutcome> => {
+				const result = await fetchSiteAppInfo(url, accessToken, deadline);
 				return result.ok
 					? { ok: true, info: result.info }
 					: { ok: false, reason: result.failure };
@@ -126,8 +114,8 @@ export class SiteLookup {
 	async verify(token: string): Promise<VerifyOutcome> {
 		if (!token) return { ok: false, reason: "unconfigured" };
 
-		const outcome = await this.withTimeout<VerifyOutcome>(async (): Promise<VerifyOutcome> => {
-			const result = await verifyToken(token);
+		const outcome = await this.withTimeout<VerifyOutcome>(async (deadline): Promise<VerifyOutcome> => {
+			const result = await verifyToken(token, deadline);
 			return result.ok ? { ok: true } : { ok: false, reason: result.failure };
 		}, { ok: false, reason: "timeout" });
 		if (!outcome.ok && outcome.reason === "timeout")
@@ -136,13 +124,17 @@ export class SiteLookup {
 	}
 
 	/** Run a queued task, resolving to `onTimeout` if it takes too long. */
-	private async withTimeout<T>(task: () => Promise<T>, onTimeout: T): Promise<T> {
+	private async withTimeout<T>(task: (deadline: number) => Promise<T>, onTimeout: T): Promise<T> {
+		const deadline = Date.now() + LOOKUP_TIMEOUT_MS;
 		let timer = 0;
 		const timeout = new Promise<T>((resolve) => {
 			timer = window.setTimeout(() => resolve(onTimeout), LOOKUP_TIMEOUT_MS);
 		});
 		try {
-			return await Promise.race([this.schedule(task), timeout]);
+			// A lookup that expired in the queue must not send a request later.
+			const run = this.queue.then(() => Date.now() < deadline ? task(deadline) : onTimeout);
+			this.queue = run.catch(() => undefined);
+			return await Promise.race([run, timeout]);
 		} finally {
 			// A request that answered in 200ms must not leave a ten-second timer
 			// behind it; those accumulate one per formatted link.
@@ -150,24 +142,11 @@ export class SiteLookup {
 		}
 	}
 
-	private async request(url: string): Promise<LookupOutcome> {
+	private async request(url: string, deadline: number): Promise<LookupOutcome> {
 		const { accessToken } = this.getConfig();
-		const result = await fetchSiteInfo(url, accessToken);
+		const result = await fetchSiteInfo(url, accessToken, deadline);
 		return result.ok
 			? { ok: true, info: result.info }
 			: { ok: false, reason: result.failure };
-	}
-
-	/** Runs tasks one at a time, spaced by MIN_REQUEST_INTERVAL_MS. */
-	private schedule<T>(task: () => Promise<T>): Promise<T> {
-		const run = this.queue.then(async () => {
-			const wait = this.lastRequestAt + MIN_REQUEST_INTERVAL_MS - Date.now();
-			if (wait > 0) await delay(wait);
-			this.lastRequestAt = Date.now();
-			return task();
-		});
-		// Keep the chain alive even if a task rejects.
-		this.queue = run.catch(() => undefined);
-		return run;
 	}
 }

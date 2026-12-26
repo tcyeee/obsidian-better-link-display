@@ -19,7 +19,7 @@
 桌面端和移动端都需要 **Obsidian 1.13.0 或更高版本**。在线获取标题和图标需要先配置 **Bookmarkify 免费令牌**。
 
 1. 打开 Obsidian 的**设置 → 第三方插件 → 浏览**，搜索 **Better Link Display**，安装并启用。
-2. 登录 [Bookmarkify](https://bookmarkify.viii.me)，在账号设置中打开 **AccessToken**，点击 **Generate Token** 生成令牌。完整令牌只显示一次，请立即复制。
+2. 登录 [Bookmarkify](https://bookmarkify.viii.me)（若无法访问，请使用[临时入口](https://bookmarkify.tcyeee.top)），在账号设置中打开 **AccessToken**，点击 **Generate Token** 生成令牌。完整令牌只显示一次，请立即复制。
 3. 回到 Obsidian，打开**设置 → Better Link Display → 访问令牌**，粘贴令牌并点击**测试**。看到「**成功**」就可以用了。
 
 ## 先试一个公开网址
@@ -44,6 +44,8 @@
 在正文里粘贴网址不会触发查询。**格式化**、**重新格式化**和光标处的格式化命令会发起查询。显示宫格时，如果缺少图标或名称，宫格会**自动查询**。选择**更新书签**会重新查询。
 
 每次查询都会把**完整网址**（含查询参数）和只读令牌发给 Bookmarkify，笔记其他内容不会随请求发送。Bookmarkify 会访问目标网页，并[在你的账号下记录查询成功的网址](./API.md)。插件还可能通过 HTTPS 单独下载图标。点击**测试**时，插件查询的是 `https://example.com`。
+
+插件优先请求 `bookmarkify.viii.me`。主站连接失败、4 秒内未响应或接口异常时，插件会向临时站点 `bookmarkify.tcyeee.top` 重试同一请求（含网址和令牌）。临时站点可用时，插件会优先使用它 10 分钟，之后在下次查询时尝试主站。临时站点提前下线时，插件会立即尝试主站。
 
 令牌无法读取或修改你的 Bookmarkify 书签，但会保存在插件的 `data.json` 中，请勿分享这个文件。
 

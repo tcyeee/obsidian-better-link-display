@@ -18,6 +18,7 @@ extension never needs the user's login session/cookie.
 | Environment | Base URL |
 |---|---|
 | Production | `https://bookmarkify.viii.me/api` |
+| Temporary fallback | `https://bookmarkify.tcyeee.top/api` |
 | Local dev | `http://localhost:8001` |
 
 All paths below are relative to the base URL — e.g. in production, `GET /extension/site-info`

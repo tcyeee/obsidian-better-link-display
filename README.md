@@ -21,7 +21,7 @@ Turn URLs in your Obsidian reading list into page titles with site icons. Find t
 You'll need **Obsidian 1.13.0 or later** on desktop or mobile and a **free Bookmarkify token** for online title and icon lookups.
 
 1. In **Settings → Community plugins → Browse**, search for **Better Link Display**. Select **Install**, then **Enable**.
-2. Sign in to [Bookmarkify](https://bookmarkify.viii.me). In your account settings, open **AccessToken** and choose **Generate Token**. Copy it now. The full token appears only once.
+2. Sign in to [Bookmarkify](https://bookmarkify.viii.me). If it’s unavailable, use the [temporary site](https://bookmarkify.tcyeee.top). In your account settings, open **AccessToken** and choose **Generate Token**. Copy it now. The full token appears only once.
 3. In Obsidian, paste it into **Settings → Better Link Display → Access token**. Click **Test** and look for **Success**.
 
 ## Try one public link
@@ -46,6 +46,8 @@ In Live Preview, right-click a blank line and choose **Insert bookmark view**. C
 Pasting a link in ordinary text leaves it alone. **Format**, **Reformat** and the cursor command trigger lookups. A grid **automatically looks up missing names or icons** when displayed. **Update bookmark** also triggers a lookup.
 
 Each lookup sends the **full URL**, including query parameters, and your read-only token to Bookmarkify. The rest of the note stays out of the request. Bookmarkify fetches the page and [logs successful lookups against your account](./API.md). The plugin may download an icon separately over HTTPS. **Test** uses `https://example.com`.
+
+The plugin tries `bookmarkify.viii.me` first. If the host is unreachable, takes more than 4 seconds to respond or returns a server error, the plugin retries the same URL and token at `bookmarkify.tcyeee.top`. When the temporary site responds, the plugin prefers it for 10 minutes, then tries the primary site on the next lookup. If the temporary site goes offline sooner, the plugin tries the primary site immediately.
 
 The token can't read or change your Bookmarkify bookmarks. Keep the plugin's `data.json` private because it contains the token.
 
